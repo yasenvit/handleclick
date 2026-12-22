@@ -59,8 +59,8 @@ const useStyles = makeStyles({
 });
 
 const navLinks = [
-    { title: 'fishbone diagram', path: '/fishbone-diagram' },
-    { title: 'chart', path: '/chart' }
+    { title: 'Ishikawa diagram', path: '/ishikawa-diagram' },
+    { title: 'Chart builder', path: '/chart' }
 ]
 
 const Header = (props) => {

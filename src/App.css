@@ -48,12 +48,23 @@ code {
   box-sizing: border-box;
 }
 
+.chart-page {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
 .footer {
-  background: var(--primary);
+  background: #6e6e6e;
   color: #f5f8ff;
   width: 100%;
   text-align: center;
   padding: 1rem 0;
   font-size: 0.95rem;
   letter-spacing: 0.02em;
+}
+
+.footer a {
+  color: #f5f8ff;
 }

@@ -9,16 +9,16 @@ export default class Home extends Component {
         this.state = {
             tools: [
                 {
-                    id: 'fishbone',
-                    title: 'Fishbone Diagram',
-                    description: 'Create and analyze Fishbone (Ishikawa) diagrams for root cause analysis',
+                    id: 'ishikawa',
+                    title: 'Ishikawa Diagram',
+                    description: 'Create and analyze Ishikawa diagrams for root cause analysis',
                     icon: AccountTree,
-                    path: '/fishbone-diagram',
+                    path: '/ishikawa-diagram',
                     color: '#556cd6'
                 },
                 {
                     id: 'chart',
-                    title: 'Chart Builder',
+                    title: 'Chart builder',
                     description: 'Build and visualize data-driven charts and graphs',
                     icon: BarChart,
                     path: '/chart',

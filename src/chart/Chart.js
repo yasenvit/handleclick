@@ -3,8 +3,8 @@ import React, { Component } from 'react'
 export default class Chart extends Component {
     render() {
         return (
-            <div>
-                <h1>Chart here</h1>
+            <div className="chart-page">
+                <h1>Coming soon</h1>
             </div>
         )
     }

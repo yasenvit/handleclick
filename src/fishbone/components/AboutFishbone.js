@@ -36,19 +36,19 @@ export default class AboutFishbone extends Component {
         return (
             <div className="about">
                 <div className="about-text">
-                    <h3>FISHBONE DIAGRAM</h3>
+                    <h3>Ishikawa Diagram</h3>
 
               <div className="about-text-box">
-                 <p>Also called: cause-and-effect diagram, Ishikawa diagram.</p>
+                 <p>Also called: cause-and-effect diagram, fishbone diagram.</p>
                         <p> This cause analysis tool is considered one of the
                             seven basic quality tools.
-                            The fishbone diagram identifies
+                            The Ishikawa diagram identifies
                             many possible causes for an effect or problem.
                             It can be used to structure a brainstorming session.
                             It immediately sorts ideas into useful categories.</p>
                     </div>
 
-                    <h4>WHEN TO USE A FISHBONE DIAGRAM</h4>
+                    <h4>When to use a diagram</h4>
                     <div className="about-text-box">
 
                 <p> - When identifying possible causes for a problem;</p>

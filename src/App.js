@@ -1,10 +1,11 @@
 import React, { Component } from 'react'
-import { Route, Switch } from 'react-router-dom'
+import { Redirect, Route, Switch } from 'react-router-dom'
 import Fishbone from './fishbone/Fishbone'
 import Chart from './chart/Chart'
 import Home from './components/Home'
 import NoMatch from './components/NoMatch'
 import Header from "./components/Header"
+import FooterBar from './components/FooterBar'
 import './App.css'
 
 // https://ansonlowzf.com/how-to-build-a-material-ui-navbar/
@@ -14,7 +15,13 @@ export default class App extends Component {
     let routes = (
       <Switch>
         <Route exact path='/' component={Home} />
-        <Route path='/fishbone-diagram' component={Fishbone} />
+        <Route
+          path='/fishbone-diagram'
+          render={({ location }) => (
+            <Redirect to={location.pathname.replace('/fishbone-diagram', '/ishikawa-diagram')} />
+          )}
+        />
+        <Route path='/ishikawa-diagram' component={Fishbone} />
         <Route path='/chart' component={Chart} />
         <Route>
           <NoMatch />
@@ -30,7 +37,7 @@ export default class App extends Component {
         <main className="main">
           {routes}
         </main>
-        <footer className="footer">Footer</footer>
+        <FooterBar />
       </div>
     )
   }
