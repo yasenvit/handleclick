@@ -37,8 +37,9 @@ export default class AboutFishbone extends Component {
             <div className="about">
                 <div className="about-text">
                     <h3>FISHBONE DIAGRAM</h3>
-                    <p>Also called: cause-and-effect diagram, Ishikawa diagram.</p>
-                    <div className="about-text-box">
+
+              <div className="about-text-box">
+                 <p>Also called: cause-and-effect diagram, Ishikawa diagram.</p>
                         <p> This cause analysis tool is considered one of the
                             seven basic quality tools.
                             The fishbone diagram identifies
@@ -48,15 +49,17 @@ export default class AboutFishbone extends Component {
                     </div>
 
                     <h4>WHEN TO USE A FISHBONE DIAGRAM</h4>
+                    <div className="about-text-box">
 
-                    <ul>
-                        <li>When identifying possible causes for a problem;</li>
-                        <li>When a team’s thinking tends to fall into ruts.</li>
-                    </ul>
-                    <h4>LETS GET STARTED</h4>
+                <p> - When identifying possible causes for a problem;</p>
+
+                       <p> - When a team’s thinking tends to fall into ruts.</p>
+
+                  </div>
+                  {buttons}
                 </div>
-                {buttons}
-                <div id="display" className="about-display">
+
+                <div className="about-display">
                     <GetSample />
                 </div>
             </div >

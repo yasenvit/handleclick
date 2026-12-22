@@ -13,7 +13,7 @@ export default class JsonSample extends Component {
         let tab = <span>&nbsp;&nbsp;&nbsp;&nbsp;</span>;
         return (
             <div className="json-sample" >
-                <h4 style={{ color: "#52504f" }}>JSON format</h4>
+                {/* <h4 style={{ color: "#52504f" }}>JSON format</h4> */}
                 <div className="inner">
 
                     <p className="json-sample-p"><span className="json-sample-curly-brackets">{curlyBracketsOpen}</span></p>

@@ -8,7 +8,7 @@ export default class JsonFormField extends Component {
         inputField = (
             <TextField
                 style={formInputStyle}
-                label="Paste JSON"
+                label="Paste JSON here"
                 value={currentValue}
                 multiline
                 rows={28}

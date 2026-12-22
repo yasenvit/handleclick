@@ -153,25 +153,26 @@ export default class GetJsonData extends Component {
             />;
         };
         return (
-            <div className="json">
+            <div className="json-create">
                 <div className="json-form" onChange={this.handleChange()}>
-                    <div>
-                        <Button variant="contained" style={jsonFormatButtonStyle} color="primary" onClick={() => { this.getFormatSample() }}>
-                            {isSampleOpened ? 'hide JSON format' : 'see JSON format'}
-                        </Button>
-                    </div>
-                    <div className="json-form-input">
-                        {formField}
-                    </div>
+                      <div className="json-form-input">
+                          {formField}
+                      </div>
+                      <div className="json-error">
+                          {errorMessage}
+                          &nbsp;
+                          {warningMessage}
+                      </div>
+                      <div className="json-container">
+                          {displayDiagram}
+                      </div>
                 </div>
-                <div className="json-container">
-                    {this.state.isSampleOpened ? <PopUp getFormatSample={this.getFormatSample} /> : null}
-                    <div className="json-error">
-                        {errorMessage}
-                        &nbsp;
-                        {warningMessage}
-                    </div>
-                    {displayDiagram}
+
+                <div>
+                        <Button variant="contained" style={jsonFormatButtonStyle} color="primary" onClick={() => { this.getFormatSample() }}>
+                              {isSampleOpened ? 'hide JSON format' : 'see JSON format'}
+                      </Button>
+                      {this.state.isSampleOpened ? <PopUp getFormatSample={this.getFormatSample} /> : null}
                 </div>
             </div>
         );
@@ -188,7 +189,7 @@ var jsonFormatButtonStyle = {
     padding: 0,
     width: '100%',
     height: '35px',
-    marginBottom: "0.5em",
+    // marginBottom: "0.5em",
     fontFamily: "Computer Modern TypeWriter",
     fontSize: '15px',
     fontWeight: 750,

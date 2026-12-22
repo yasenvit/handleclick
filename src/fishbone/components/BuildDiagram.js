@@ -39,25 +39,40 @@ export default class BuildDiagram extends Component {
 
     printCanvas = () => {
         const dataUrl = document.getElementById('myCanvas').toDataURL();
-        let windowContent = '<!DOCTYPE html>';
-        windowContent += '<html>';
-        windowContent += '<head><title>Print canvas</title></head>';
-        windowContent += '<body>';
-        windowContent += '<img src="' + dataUrl + '">';
-        windowContent += '</body>';
-        windowContent += '</html>';
-        const printWin = window.open('', '', `'width=''width=440,height=260'`);
-        printWin.document.open();
-        printWin.document.write(windowContent);
-        printWin.document.addEventListener('load', function () {
-            printWin.focus();
-            printWin.print();
+        const windowContent = `<!DOCTYPE html>
+<html>
+<head>
+  <title>Print canvas</title>
+  <style>body{margin:0;padding:0;text-align:center;} img{max-width:100%;height:auto;}</style>
+  <script>
+    function doPrint() {
+      window.focus();
+      window.print();
+    }
+    window.onload = doPrint;
+    window.onafterprint = function() {
+      window.close();
+    };
+    setTimeout(function() {
+      if (!document.hidden) {
+        window.close();
+      }
+    }, 10000);
+  </script>
+</head>
+<body>
+  <img id="print-image" src="${dataUrl}" />
+</body>
+</html>`;
+        const printWin = window.open('', '', 'width=800,height=600');
+        if (printWin) {
+            printWin.document.open();
+            printWin.document.write(windowContent);
             printWin.document.close();
-            printWin.close();
-        }, true);
+        }
     };
 
-    branchBuilder = () => {
+    branchBuilder = (goalSpace = this.state.goalSpace) => {
         const { branches } = this.state
         if (branches && branches.length > 0) {
             console.log("BranchBuilder")
@@ -73,8 +88,9 @@ export default class BuildDiagram extends Component {
             let pairsQty = Math.max(upperSideObjects.length, bottomSideObjects.length);
             let upperSide = "upperSide";
             let bottomSide = "bottomSide";
-            LevelBranches(this.state, branches.length, upperSideObjects, pairsQty, upperSide);
-            LevelBranches(this.state, branches.length, bottomSideObjects, pairsQty, bottomSide);
+            const propsWithGoalSpace = { ...this.state, goalSpace };
+            LevelBranches(propsWithGoalSpace, branches.length, upperSideObjects, pairsQty, upperSide);
+            LevelBranches(propsWithGoalSpace, branches.length, bottomSideObjects, pairsQty, bottomSide);
         };
     }
     diagramBuilder = () => {
@@ -86,9 +102,10 @@ export default class BuildDiagram extends Component {
             Axis(this.state);
             PrintTitle(this.state)
             let goalSpace = PrintGoal(this.state, leftEdge, leftEdge + axisLength, axisHeightPosition).goalSpace
-            this.branchBuilder();
             this.setState({
                 goalSpace
+            }, () => {
+                this.branchBuilder(goalSpace)
             })
         } else {
             cleaner.clearRect(0, 0, canvasWidth, canvasHeight);
@@ -138,7 +155,10 @@ export default class BuildDiagram extends Component {
         return angleRadian
     }
     getDisplaySize = (idx) => {
-        var elmnt = document.getElementById("display");
+        var elmnt = document.querySelector(".build-display");
+        if (!elmnt) {
+            elmnt = document.body;
+        }
         var canvasWidth = elmnt.offsetWidth * 0.95 * idx
         var canvasHeight = Math.round(canvasWidth / 1.4142)
         return { "canvasWidth": canvasWidth, "canvasHeight": canvasHeight }
@@ -242,6 +262,7 @@ export default class BuildDiagram extends Component {
             || sorted !== prevState.sorted
             || angleRadian != prevState.angleRadian
             || canvasWidth != prevState.canvasWidth
+            || this.state.goalSpace !== prevState.goalSpace
         ) {
             this.diagramBuilder()
         };
@@ -262,9 +283,9 @@ export default class BuildDiagram extends Component {
             <canvas className="canvas" id="myCanvas" width={canvasWidth} height={canvasHeight}></canvas>
         );
         return (
-            <div className={page === "manual" ? "build vertical-bar" : "build"}>
-                <div className={page === "manual" ? "build-bar-vertical" : "build-bar-horizontal"}>
-                    <div className={page === "manual" ? "build-buttons vertical" : "build-buttons"}>
+            <div className={page === "manual" ? "build" : "build"}>
+                <div className={page === "manual" ? "build-bar-horizontal" : "build-bar-horizontal"}>
+                    <div className={page === "manual" ? "build-buttons" : "build-buttons"}>
                         <ArrowButton
                             toggleHandler={this.toggleHandler}
                             isRightDirection={isRightDirection}
@@ -274,9 +295,7 @@ export default class BuildDiagram extends Component {
                             sorted={sorted}
                             arrowButtonStyle={arrowButtonStyle}
                         />
-                        <div className={page === "manual" ?
-                            "build-sizing sizing-horizontal" :
-                            "build-sizing"}>
+                        <div className={page === "manual" ? "build-sizing" : "build-sizing"}>
                             <div className="build-sizer">
                                 <DiagramScale
                                     scaleIdx={this.state.scaleIdx}
