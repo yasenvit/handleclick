@@ -1,7 +1,7 @@
 
 const PrintTitle = (props) => {
     console.log("Title function")
-    const { title, goal, canvas, canvasWidth, canvasHeight, isRightDirection, titleFont, titleColor } = props;
+    const { title, canvas, canvasWidth, isRightDirection, titleFont, titleColor } = props;
     let titleText = canvas.getContext('2d');
     titleText.lineWidth = 1.5;
     titleText.font = titleFont;

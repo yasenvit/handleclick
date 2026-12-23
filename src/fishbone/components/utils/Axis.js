@@ -1,7 +1,3 @@
-import PrintGoal from './PrintGoal';
-import LevelBranches from './LevelBranches';
-import PrintTitle from './PrintTitle';
-
 const Axis = (props) => {
     console.log("Axis function")
     /* function builds diagram axis */

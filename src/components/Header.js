@@ -77,7 +77,7 @@ const Header = (props) => {
                     <div>
                         <List component="nav" aria-labelledby="main navigation" className={classes.navDisplayFlex}>
                             {navLinks.map(({ title, path }) => (
-                                <NavLink key={title} to={path} className={classes.linkText} activeClassName={classes.linkText, classes.linkTestActive}>
+                                <NavLink key={title} to={path} className={classes.linkText} activeClassName={classes.linkTestActive}>
                                     <ListItem button>
                                         <ListItemText primary={title} />
                                     </ListItem>

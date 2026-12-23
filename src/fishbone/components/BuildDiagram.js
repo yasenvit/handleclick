@@ -8,7 +8,6 @@ import GetOptimalFontSize from './utils/GetOptimalFontSize';
 import FontSlider from './FontSlider';
 import DiagramScale from './DiagramScale';
 import '../FishboneStyling.css';
-import GetManualData from './GetManualData.js'
 import PrintTitle from './utils/PrintTitle';
 
 export default class BuildDiagram extends Component {
@@ -247,8 +246,8 @@ export default class BuildDiagram extends Component {
             this.settingIncomeData(this.props)
         };
         if (
-            isRightDirection != prevState.isRightDirection
-            || scaleIdx != prevState.scaleIdx
+            isRightDirection !== prevState.isRightDirection
+            || scaleIdx !== prevState.scaleIdx
         ) {
             this.preBuilder()
         }
@@ -260,8 +259,8 @@ export default class BuildDiagram extends Component {
             || childFontSize !== prevState.childFontSize
             || branches !== prevState.branches
             || sorted !== prevState.sorted
-            || angleRadian != prevState.angleRadian
-            || canvasWidth != prevState.canvasWidth
+            || angleRadian !== prevState.angleRadian
+            || canvasWidth !== prevState.canvasWidth
             || this.state.goalSpace !== prevState.goalSpace
         ) {
             this.diagramBuilder()
@@ -274,7 +273,7 @@ export default class BuildDiagram extends Component {
     };
     render() {
         console.log(this.state.goal, "<-state-goal", this.props.goal, "<-props-goal")
-        const { canvasWidth, canvasHeight, isRightDirection, branches, sorted, angleRadian } = this.state;
+        const { canvasWidth, canvasHeight, isRightDirection, branches, sorted } = this.state;
         const { page } = this.props
 
         let displayDiagram;

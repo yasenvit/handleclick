@@ -5,7 +5,7 @@ import ChildUnderline from './ChildUnderline';
 const PointAndName = (props, shift, elements, idx, xStart, xEnd, yStart, yEnd, side, goalSpace) => {
     // console.log(elements)
     /* set points on given branch */
-    const { canvas, isRightDirection, angleRadian, lineColor, angleDegree } = props;
+    const { canvas, isRightDirection, angleRadian, lineColor } = props;
     // console.log("isRight-", isRightDirection, "angleRadian-", angleRadian, "angleDegree", angleDegree, "<--props")
     let childrenQty = elements.length;
     // console.log(xEnd, "<--")
